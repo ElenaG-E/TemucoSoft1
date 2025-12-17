@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Simple - Test</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        
+        .btn:hover {
+            background: #0056b3;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 15% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 500px;
+            position: relative;
+        }
+        
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        
+        .status {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1><i class="fas fa-tachometer-alt"></i> Dashboard Simple - Test</h1>
+            <p>Esta es una versión simplificada para probar los modales</p>
+        </div>
+
+        <div class="card">
+            <h2>Estado del Sistema</h2>
+            <div id="status">
+                <div class="status success">
+                    ✓ JavaScript cargado correctamente
+                </div>
+                <div id="click-status" class="status">
+                    ⏳ Esperando click en botones...
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Acciones Disponibles</h2>
+            <button class="btn" onclick="testTenantModal()">
+                <i class="fas fa-building"></i> Test Modal Tenant
+            </button>
+            <button class="btn" onclick="testAdminModal()">
+                <i class="fas fa-user-tie"></i> Test Modal Admin
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Tenant -->
+    <div id="tenantModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeTenantModal()">&times;</span>
+            <h2><i class="fas fa-building"></i> Modal Tenant</h2>
+            <p>¡Este modal se abrió correctamente!</p>
+            <p>Si puedes ver esto, significa que los modales funcionan.</p>
+            <button class="btn" onclick="closeTenantModal()">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Modal Admin -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAdminModal()">&times;</span>
+            <h2><i class="fas fa-user-tie"></i> Modal Admin</h2>
+            <p>¡Este modal se abrió correctamente!</p>
+            <p>Si puedes ver esto, significa que los modales funcionan.</p>
+            <button class="btn" onclick="closeAdminModal()">Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        // Debug inicial
+        console.log('JavaScript iniciado...');
+        
+        // Función de debug
+        function updateStatus(message, type = 'success') {
+            const statusDiv = document.getElementById('click-status');
+            statusDiv.className = `status ${type}`;
+            statusDiv.innerHTML = message;
+            console.log('Status update:', message);
+        }
+        
+        // Funciones de modales - VERSIÓN SÚPER SIMPLIFICADA
+        function testTenantModal() {
+            console.log('=== TEST TENANT MODAL ===');
+            updateStatus('🖱️ Click en botón Tenant detectado', 'success');
+            
+            const modal = document.getElementById('tenantModal');
+            console.log('Modal element:', modal);
+            
+            if (modal) {
+                modal.style.display = 'block';
+                console.log('✓ Modal tenant abierto');
+                updateStatus('✅ Modal Tenant abierto correctamente!', 'success');
+                
+                // Auto-cerrar después de 3 segundos para demo
+                setTimeout(() => {
+                    if (modal.style.display === 'block') {
+                        modal.style.display = 'none';
+                        console.log('✓ Modal tenant auto-cerrado');
+                        updateStatus('✅ Modal Tenant cerrado', 'success');
+                    }
+                }, 3000);
+            } else {
+                console.error('❌ Modal tenant no encontrado');
+                updateStatus('❌ ERROR: Modal tenant no encontrado', 'error');
+                alert('Error: Modal tenant no encontrado');
+            }
+        }
+        
+        function testAdminModal() {
+            console.log('=== TEST ADMIN MODAL ===');
+            updateStatus('🖱️ Click en botón Admin detectado', 'success');
+            
+            const modal = document.getElementById('adminModal');
+            console.log('Modal element:', modal);
+            
+            if (modal) {
+                modal.style.display = 'block';
+                console.log('✓ Modal admin abierto');
+                updateStatus('✅ Modal Admin abierto correctamente!', 'success');
+                
+                // Auto-cerrar después de 3 segundos para demo
+                setTimeout(() => {
+                    if (modal.style.display === 'block') {
+                        modal.style.display = 'none';
+                        console.log('✓ Modal admin auto-cerrado');
+                        updateStatus('✅ Modal Admin cerrado', 'success');
+                    }
+                }, 3000);
+            } else {
+                console.error('❌ Modal admin no encontrado');
+                updateStatus('❌ ERROR: Modal admin no encontrado', 'error');
+                alert('Error: Modal admin no encontrado');
+            }
+        }
+        
+        function closeTenantModal() {
+            console.log('Cerrando modal tenant...');
+            const modal = document.getElementById('tenantModal');
+            if (modal) {
+                modal.style.display = 'none';
+                console.log('✓ Modal tenant cerrado');
+                updateStatus('✅ Modal Tenant cerrado manualmente', 'success');
+            }
+        }
+        
+        function closeAdminModal() {
+            console.log('Cerrando modal admin...');
+            const modal = document.getElementById('adminModal');
+            if (modal) {
+                modal.style.display = 'none';
+                console.log('✓ Modal admin cerrado');
+                updateStatus('✅ Modal Admin cerrado manualmente', 'success');
+            }
+        }
+        
+        // Cerrar modales al hacer clic fuera
+        window.onclick = function(event) {
+            const tenantModal = document.getElementById('tenantModal');
+            const adminModal = document.getElementById('adminModal');
+            
+            if (event.target === tenantModal) {
+                closeTenantModal();
+            }
+            if (event.target === adminModal) {
+                closeAdminModal();
+            }
+        }
+        
+        // Verificar que todo está cargado
+        console.log('✓ JavaScript cargado completamente');
+        updateStatus('✅ Sistema listo - Haz click en los botones de arriba', 'success');
+    </script>
+</body>
+</html>
+

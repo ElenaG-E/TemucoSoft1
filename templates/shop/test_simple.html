@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Modales</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+        
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #aaa;
+        }
+        
+        .close:hover {
+            color: #333;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Prueba de Modales</h1>
+        <p>Esta es una página de prueba para verificar que los modales funcionan correctamente.</p>
+        
+        <div>
+            <button class="btn" onclick="openTenantModal()">
+                🏢 Abrir Modal Tenant
+            </button>
+            
+            <button class="btn" onclick="openAdminModal()">
+                👤 Abrir Modal Admin Cliente
+            </button>
+        </div>
+        
+        <div style="margin-top: 20px;">
+            <h3>Estado:</h3>
+            <div id="status">Esperando interacción...</div>
+        </div>
+    </div>
+
+    <!-- Modal Tenant -->
+    <div id="tenantModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeTenantModal()">&times;</span>
+            <h2>🏢 Crear Nuevo Tenant</h2>
+            
+            <div class="form-group">
+                <label for="tenantName">Nombre de la Empresa *</label>
+                <input type="text" id="tenantName" name="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="tenantRut">RUT *</label>
+                <input type="text" id="tenantRut" name="rut" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="tenantEmail">Email *</label>
+                <input type="email" id="tenantEmail" name="email" required>
+            </div>
+            
+            <button class="btn" onclick="submitTenantForm()">
+                ✅ Enviar Tenant
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Admin -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAdminModal()">&times;</span>
+            <h2>👤 Crear Admin Cliente</h2>
+            
+            <div class="form-group">
+                <label for="adminUsername">Username *</label>
+                <input type="text" id="adminUsername" name="username" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="adminEmail">Email *</label>
+                <input type="email" id="adminEmail" name="email" required>
+            </div>
+            
+            <button class="btn" onclick="submitAdminForm()">
+                ✅ Enviar Admin
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // FUNCIÓN PARA ACTUALIZAR EL ESTADO
+        function updateStatus(message) {
+            document.getElementById('status').innerHTML = '✅ ' + message;
+            console.log('Status:', message);
+        }
+
+        // FUNCIONES DE MODALES - VERSIÓN ROBUSTA
+        function openTenantModal() {
+            console.log('🔄 Abriendo modal tenant...');
+            const modal = document.getElementById('tenantModal');
+            if (modal) {
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                updateStatus('Modal Tenant ABIERTO correctamente');
+                console.log('✅ Modal tenant abierto exitosamente');
+            } else {
+                console.error('❌ Modal tenant no encontrado');
+                updateStatus('❌ ERROR: Modal tenant no encontrado');
+                alert('Error: Modal no encontrado');
+            }
+        }
+
+        function closeTenantModal() {
+            console.log('🔄 Cerrando modal tenant...');
+            const modal = document.getElementById('tenantModal');
+            if (modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                updateStatus('Modal Tenant CERRADO');
+                console.log('✅ Modal tenant cerrado exitosamente');
+            }
+        }
+
+        function openAdminModal() {
+            console.log('🔄 Abriendo modal admin...');
+            const modal = document.getElementById('adminModal');
+            if (modal) {
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                updateStatus('Modal Admin ABIERTO correctamente');
+                console.log('✅ Modal admin abierto exitosamente');
+            } else {
+                console.error('❌ Modal admin no encontrado');
+                updateStatus('❌ ERROR: Modal admin no encontrado');
+                alert('Error: Modal no encontrado');
+            }
+        }
+
+        function closeAdminModal() {
+            console.log('🔄 Cerrando modal admin...');
+            const modal = document.getElementById('adminModal');
+            if (modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                updateStatus('Modal Admin CERRADO');
+                console.log('✅ Modal admin cerrado exitosamente');
+            }
+        }
+
+        // FUNCIONES DE ENVÍO
+        function submitTenantForm() {
+            const name = document.getElementById('tenantName').value;
+            const rut = document.getElementById('tenantRut').value;
+            const email = document.getElementById('tenantEmail').value;
+            
+            if (!name || !rut || !email) {
+                alert('Por favor completa todos los campos obligatorios (*).');
+                return;
+            }
+            
+            console.log('📤 Enviando datos tenant:', {name, rut, email});
+            updateStatus(`Tenant enviado: ${name} (${rut})`);
+            alert('Formulario de tenant enviado correctamente!');
+            
+            setTimeout(() => {
+                closeTenantModal();
+                // Limpiar formulario
+                document.getElementById('tenantName').value = '';
+                document.getElementById('tenantRut').value = '';
+                document.getElementById('tenantEmail').value = '';
+            }, 1000);
+        }
+
+        function submitAdminForm() {
+            const username = document.getElementById('adminUsername').value;
+            const email = document.getElementById('adminEmail').value;
+            
+            if (!username || !email) {
+                alert('Por favor completa todos los campos obligatorios (*).');
+                return;
+            }
+            
+            console.log('📤 Enviando datos admin:', {username, email});
+            updateStatus(`Admin enviado: ${username} (${email})`);
+            alert('Formulario de admin enviado correctamente!');
+            
+            setTimeout(() => {
+                closeAdminModal();
+                // Limpiar formulario
+                document.getElementById('adminUsername').value = '';
+                document.getElementById('adminEmail').value = '';
+            }, 1000);
+        }
+
+        // CERRAR MODALES AL HACER CLIC FUERA
+        window.addEventListener('click', (event) => {
+            const tenantModal = document.getElementById('tenantModal');
+            const adminModal = document.getElementById('adminModal');
+            
+            if (event.target === tenantModal) {
+                closeTenantModal();
+            }
+            if (event.target === adminModal) {
+                closeAdminModal();
+            }
+        });
+
+        // INICIALIZACIÓN
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Página de prueba inicializada');
+            updateStatus('Página lista - Prueba los botones de arriba');
+            
+            // Verificar que los elementos existen
+            const tenantModal = document.getElementById('tenantModal');
+            const adminModal = document.getElementById('adminModal');
+            
+            console.log('tenantModal existe:', !!tenantModal);
+            console.log('adminModal existe:', !!adminModal);
+        });
+    </script>
+</body>
+</html>

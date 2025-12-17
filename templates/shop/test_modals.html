@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Modales - Debug</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .dashboard-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .action-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .action-card i {
+            font-size: 3em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+        
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #aaa;
+        }
+        
+        .close:hover {
+            color: #333;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+        
+        .test-info {
+            background: #e3f2fd;
+            border: 1px solid #2196f3;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <h1><i class="fas fa-bug"></i> Test Modales - Debug</h1>
+            <p>Página para probar la funcionalidad de los modales</p>
+        </div>
+
+        <div class="test-info">
+            <h3><i class="fas fa-info-circle"></i> Información de Debug</h3>
+            <p><strong>JavaScript cargado:</strong> <span id="js-status">No cargado</span></p>
+            <p><strong>Event listeners:</strong> <span id="event-status">No configurados</span></p>
+            <p><strong>Botones funcionando:</strong> <span id="button-status">No probado</span></p>
+        </div>
+
+        <!-- Actions Grid -->
+        <div class="actions-grid">
+            <!-- Crear Tenant -->
+            <div class="action-card">
+                <i class="fas fa-building"></i>
+                <h3>Test Modal Tenant</h3>
+                <p>Probar si el modal de crear tenant se abre correctamente.</p>
+                <button class="btn-primary" onclick="openTenantModal()">
+                    <i class="fas fa-plus"></i> Abrir Modal Tenant
+                </button>
+            </div>
+
+            <!-- Crear Admin Cliente -->
+            <div class="action-card">
+                <i class="fas fa-user-tie"></i>
+                <h3>Test Modal Admin</h3>
+                <p>Probar si el modal de crear admin cliente se abre correctamente.</p>
+                <button class="btn-primary" onclick="openAdminModal()">
+                    <i class="fas fa-user-plus"></i> Abrir Modal Admin
+                </button>
+            </div>
+        </div>
+
+        <!-- Logs -->
+        <div class="test-info">
+            <h3><i class="fas fa-terminal"></i> Logs de Debug</h3>
+            <div id="debug-logs" style="font-family: monospace; background: #f5f5f5; padding: 10px; border-radius: 5px; max-height: 200px; overflow-y: auto;">
+                Esperando interacciones...
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Crear Tenant -->
+    <div id="tenantModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeTenantModal()">&times;</span>
+            <h2><i class="fas fa-building"></i> Modal Tenant - Funciona!</h2>
+            <p>Si puedes ver este modal, la funcionalidad está trabajando correctamente.</p>
+            <button class="btn-primary" onclick="closeTenantModal()">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Modal Crear Admin Cliente -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAdminModal()">&times;</span>
+            <h2><i class="fas fa-user-tie"></i> Modal Admin - Funciona!</h2>
+            <p>Si puedes ver este modal, la funcionalidad está trabajando correctamente.</p>
+            <button class="btn-primary" onclick="closeAdminModal()">Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        // Debug logging
+        function log(message) {
+            const logContainer = document.getElementById('debug-logs');
+            const timestamp = new Date().toLocaleTimeString();
+            logContainer.innerHTML += `<div>[${timestamp}] ${message}</div>`;
+            logContainer.scrollTop = logContainer.scrollHeight;
+            console.log(message);
+        }
+
+        // Verificar carga de JavaScript
+        log('JavaScript cargado correctamente');
+        document.getElementById('js-status').textContent = '✓ Cargado';
+
+        // Funciones globales para los modales (llamadas desde HTML)
+        window.openTenantModal = function() {
+            log('openTenantModal called');
+            const modal = document.getElementById('tenantModal');
+            if (modal) {
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                log('✓ tenantModal abierto correctamente');
+                document.getElementById('button-status').textContent = '✓ Tenant funciona';
+            } else {
+                log('✗ tenantModal not found');
+                document.getElementById('button-status').textContent = '✗ Tenant no encontrado';
+            }
+        };
+
+        window.closeTenantModal = function() {
+            log('closeTenantModal called');
+            const modal = document.getElementById('tenantModal');
+            if (modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                log('✓ tenantModal cerrado correctamente');
+            }
+        };
+
+        window.openAdminModal = function() {
+            log('openAdminModal called');
+            const modal = document.getElementById('adminModal');
+            if (modal) {
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                log('✓ adminModal abierto correctamente');
+                document.getElementById('button-status').textContent = '✓ Admin funciona';
+            } else {
+                log('✗ adminModal not found');
+                document.getElementById('button-status').textContent = '✗ Admin no encontrado';
+            }
+        };
+
+        window.closeAdminModal = function() {
+            log('closeAdminModal called');
+            const modal = document.getElementById('adminModal');
+            if (modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                log('✓ adminModal cerrado correctamente');
+            }
+        };
+
+        // Cerrar modales al hacer clic fuera
+        window.addEventListener('click', (event) => {
+            const tenantModal = document.getElementById('tenantModal');
+            const adminModal = document.getElementById('adminModal');
+            
+            if (event.target === tenantModal) {
+                closeTenantModal();
+            }
+            if (event.target === adminModal) {
+                closeAdminModal();
+            }
+        });
+
+        log('Event listeners configurados');
+        document.getElementById('event-status').textContent = '✓ Configurados';
+    </script>
+</body>
+</html>
